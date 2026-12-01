@@ -28,3 +28,8 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+- Phase 1 state lives in an in-memory Zustand store (src/lib/store.ts); why: fast demo of the full flow before moving data to Lovable Cloud.
+- Payment logic (`pay`) deducts inventory per recipe and writes kardex movements; covered by src/test/store.test.ts.
+- Brand tokens (orange/red/yellow, `bg-brand` gradient utility) live in src/styles.css; why: tenant branding will override these vars later.

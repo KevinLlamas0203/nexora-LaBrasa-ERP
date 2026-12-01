@@ -10,33 +10,103 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as BarraRouteImport } from './routes/barra'
+import { Route as CajaRouteImport } from './routes/caja'
+import { Route as CocinaRouteImport } from './routes/cocina'
+import { Route as ComedorRouteImport } from './routes/comedor'
+import { Route as InventarioRouteImport } from './routes/inventario'
+import { Route as MenuRouteImport } from './routes/menu'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const BarraRoute = BarraRouteImport.update({
+  id: '/barra',
+  path: '/barra',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CajaRoute = CajaRouteImport.update({
+  id: '/caja',
+  path: '/caja',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CocinaRoute = CocinaRouteImport.update({
+  id: '/cocina',
+  path: '/cocina',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ComedorRoute = ComedorRouteImport.update({
+  id: '/comedor',
+  path: '/comedor',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const InventarioRoute = InventarioRouteImport.update({
+  id: '/inventario',
+  path: '/inventario',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MenuRoute = MenuRouteImport.update({
+  id: '/menu',
+  path: '/menu',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/barra': typeof BarraRoute
+  '/caja': typeof CajaRoute
+  '/cocina': typeof CocinaRoute
+  '/comedor': typeof ComedorRoute
+  '/inventario': typeof InventarioRoute
+  '/menu': typeof MenuRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/barra': typeof BarraRoute
+  '/caja': typeof CajaRoute
+  '/cocina': typeof CocinaRoute
+  '/comedor': typeof ComedorRoute
+  '/inventario': typeof InventarioRoute
+  '/menu': typeof MenuRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/barra': typeof BarraRoute
+  '/caja': typeof CajaRoute
+  '/cocina': typeof CocinaRoute
+  '/comedor': typeof ComedorRoute
+  '/inventario': typeof InventarioRoute
+  '/menu': typeof MenuRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    '/' | '/barra' | '/caja' | '/cocina' | '/comedor' | '/inventario' | '/menu'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    '/' | '/barra' | '/caja' | '/cocina' | '/comedor' | '/inventario' | '/menu'
+  id:
+    | '__root__'
+    | '/'
+    | '/barra'
+    | '/caja'
+    | '/cocina'
+    | '/comedor'
+    | '/inventario'
+    | '/menu'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  BarraRoute: typeof BarraRoute
+  CajaRoute: typeof CajaRoute
+  CocinaRoute: typeof CocinaRoute
+  ComedorRoute: typeof ComedorRoute
+  InventarioRoute: typeof InventarioRoute
+  MenuRoute: typeof MenuRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +118,59 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/barra': {
+      id: '/barra'
+      path: '/barra'
+      fullPath: '/barra'
+      preLoaderRoute: typeof BarraRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/caja': {
+      id: '/caja'
+      path: '/caja'
+      fullPath: '/caja'
+      preLoaderRoute: typeof CajaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/cocina': {
+      id: '/cocina'
+      path: '/cocina'
+      fullPath: '/cocina'
+      preLoaderRoute: typeof CocinaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/comedor': {
+      id: '/comedor'
+      path: '/comedor'
+      fullPath: '/comedor'
+      preLoaderRoute: typeof ComedorRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/inventario': {
+      id: '/inventario'
+      path: '/inventario'
+      fullPath: '/inventario'
+      preLoaderRoute: typeof InventarioRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/menu': {
+      id: '/menu'
+      path: '/menu'
+      fullPath: '/menu'
+      preLoaderRoute: typeof MenuRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  BarraRoute: BarraRoute,
+  CajaRoute: CajaRoute,
+  CocinaRoute: CocinaRoute,
+  ComedorRoute: ComedorRoute,
+  InventarioRoute: InventarioRoute,
+  MenuRoute: MenuRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
